@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { About } from "./components/About";
 import { Experience } from "./components/Experience";
 import { Projects } from "./components/Project";
+import { Achievements } from "./components/Achievements";
 import { Education } from "./components/Education";
 import { Skills } from "./components/Skills";
 import { Contact } from "./components/Contact";
@@ -39,6 +40,7 @@ function App() {
         <About />
         <Experience />
         <Projects />
+        <Achievements />
         <Education />
         <Skills />
         <Contact />

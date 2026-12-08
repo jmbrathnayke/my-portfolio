@@ -1962,6 +1962,285 @@ body {
 }
 
 /* Education Section */
+/* Achievements Section */
+.achievements-section {
+  padding: 6rem 5% 5rem;
+  background: var(--section-bg);
+  position: relative;
+}
+
+.achievements-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+}
+
+.achievements-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light-text);
+  margin-bottom: 0.6rem;
+}
+
+.achievements-header h2 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text-color);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.achievements-header p {
+  font-size: 1.05rem;
+  color: var(--light-text);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.achievement-card:hover {
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.09);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.achievement-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.achievement-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.achievement-card:hover .achievement-image {
+  transform: scale(1.03);
+}
+
+.achievement-graduation-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background:
+    radial-gradient(rgba(0, 0, 0, 0.065) 1px, transparent 1px),
+    linear-gradient(145deg, #ffffff 0%, #f5f5f5 60%, #ececec 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.achievement-grad-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2b2b2b, #4a4a4a);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  margin-bottom: 1rem;
+}
+
+.achievement-grad-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--light-text);
+  margin-bottom: 0.35rem;
+}
+
+.achievement-grad-degree {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-color);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.achievement-grad-pill {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: var(--background);
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.achievement-badge-rank,
+.achievement-badge-year {
+  position: absolute;
+  top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.achievement-badge-rank {
+  left: 1rem;
+  background: rgba(25, 25, 25, 0.86);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.achievement-badge-year {
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-color);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.achievement-body {
+  padding: 1.75rem 1.85rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.achievement-org {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--light-text);
+  margin-bottom: 0.4rem;
+}
+
+.achievement-body h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.3;
+  margin-bottom: 0.85rem;
+}
+
+.achievement-description {
+  font-size: 0.98rem;
+  color: var(--light-text);
+  line-height: 1.68;
+  margin-bottom: 1.25rem;
+}
+
+.achievement-meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  margin-bottom: 0.9rem;
+}
+
+.achievement-meta-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--light-text);
+}
+
+.achievement-meta-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color);
+  line-height: 1.45;
+}
+
+.achievement-footnote {
+  font-size: 0.84rem;
+  color: var(--light-text);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.achievement-tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.achievement-tags span {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.045);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .achievements-section {
+    padding: 4rem 5% 3rem;
+  }
+
+  .achievements-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .achievement-body {
+    padding: 1.35rem 1.4rem 1.5rem;
+  }
+
+  .achievement-body h3 {
+    font-size: 1.25rem;
+  }
+
+  .achievement-grad-degree {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements-header h2 {
+    font-size: 1.85rem;
+  }
+
+  .achievement-badge-rank,
+  .achievement-badge-year {
+    font-size: 0.72rem;
+    padding: 0.32rem 0.7rem;
+  }
+}
+
+/* Education Section */
 .education {
   padding: 6rem 5% 4rem;
   background: transparent;
@@ -2735,6 +3014,7 @@ body {
   }
   
   .projects,
+  .achievements-section,
   .contact,
   .education,
   .skills {
