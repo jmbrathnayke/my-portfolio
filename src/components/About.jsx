@@ -23,17 +23,37 @@ const slides = [
     image: fullStackImage,
     isProfile: false,
   },
+  {
+    badge: "⭐ LinkedIn Recommendation",
+    headline: "What Leaders Say",
+    subtitle: "Chathura Ranasingha",
+    description:
+      "Technical Lead at Techorin — managed Manujaya directly (September 2026). Recognised for code ownership, fast adaptability, clear communication, and consistently delivering high-quality work.",
+    isRecommendation: true,
+    recommendation: {
+      quote:
+        "Manujaya is a fantastic software engineer with an outstanding can-do attitude. He approaches every technical challenge with impressive energy, quick adaptability, and strong problem-solving skills. He takes ownership of his code, communicates clearly, and consistently delivers high quality work. I highly recommend Manujaya to any team looking for a proactive, reliable, and fast-learning engineer!",
+      author: "Chathura Ranasingha",
+      initials: "CR",
+      role: "Technical Lead at Techorin",
+      stack: "JavaScript • Node.js • React.js • Full-stack",
+      relation: "Managed Manujaya directly • Sep 2026",
+      linkedinUrl: "https://www.linkedin.com/in/manujaya-rathnayake-9549a727a/",
+    },
+  },
 ];
 
 export const About = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   const handleDownloadCV = async () => {
     try {
@@ -70,7 +90,11 @@ export const About = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8, delay: 0.2 }}
     >
-      <div className="hero-container">
+      <div
+        className="hero-container"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         {/* Left Side: Animated Text Slide */}
         <div className="hero-content" style={{ minHeight: '420px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -167,7 +191,43 @@ export const About = () => {
               transition={{ duration: 0.4 }}
               style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
             >
-              {slides[currentSlide].isProfile ? (
+              {slides[currentSlide].isRecommendation ? (
+                <div className="hero-recommendation-card">
+                  <div className="hero-rec-top">
+                    <span className="hero-rec-quote-icon">
+                      <i className="fas fa-quote-left"></i>
+                    </span>
+                    <a
+                      href={slides[currentSlide].recommendation.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hero-rec-linkedin-pill"
+                    >
+                      <i className="fab fa-linkedin"></i>
+                      <span>LinkedIn Recommendation</span>
+                    </a>
+                  </div>
+
+                  <blockquote className="hero-rec-quote">
+                    &ldquo;{slides[currentSlide].recommendation.quote}&rdquo;
+                  </blockquote>
+
+                  <div className="hero-rec-author">
+                    <div className="hero-rec-avatar">
+                      {slides[currentSlide].recommendation.initials}
+                    </div>
+                    <div className="hero-rec-author-info">
+                      <h4>{slides[currentSlide].recommendation.author}</h4>
+                      <p className="hero-rec-role">
+                        {slides[currentSlide].recommendation.role}
+                      </p>
+                      <span className="hero-rec-relation">
+                        {slides[currentSlide].recommendation.relation}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : slides[currentSlide].isProfile ? (
                 <div className="profile-image-wrapper">
                   <div className="image-glow" />
                   <img
@@ -189,20 +249,24 @@ export const About = () => {
             </motion.div>
           </AnimatePresence>
 
-          <br /><br /><br />
-          <br /><br /><br />
-          <motion.div
-            className="floating-card"
-            animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="card-content">
-              <span className="card-icon">💻</span>
-              <span className="card-text">
-                Currently working on something awesome!
-              </span>
-            </div>
-          </motion.div>
+          {!slides[currentSlide].isRecommendation && (
+            <>
+              <br /><br /><br />
+              <br /><br /><br />
+              <motion.div
+                className="floating-card"
+                animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <div className="card-content">
+                  <span className="card-icon">💻</span>
+                  <span className="card-text">
+                    Currently working on something awesome!
+                  </span>
+                </div>
+              </motion.div>
+            </>
+          )}
         </div>
       </div>
     </motion.section>

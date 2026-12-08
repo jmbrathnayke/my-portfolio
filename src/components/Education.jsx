@@ -52,31 +52,68 @@ export const Education = () => {
     },
     {
       id: 2,
+      title: "AI Fluency Framework & Foundations",
+      issuer: "Anthropic",
+      date: "Jul 2026",
+      credentialId: "b6ojpy46dom9",
+      icon: "fas fa-brain"
+    },
+    {
+      id: 3,
+      title: "Claude 101",
+      issuer: "Anthropic",
+      date: "Jul 2026",
+      credentialId: "7gfi4dvts3yb",
+      icon: "fas fa-robot"
+    },
+    {
+      id: 4,
+      title: "AI Skills Fest 2026",
+      issuer: "Microsoft",
+      date: "Jun 2026",
+      icon: "fab fa-microsoft"
+    },
+    {
+      id: 5,
+      title: "AZ-900: Microsoft Azure Fundamentals",
+      issuer: "KodeKloud",
+      date: "Sep 2025",
+      credentialId: "69ecbfeb-507b-4288-a917-c8729cea34c9",
+      icon: "fas fa-cloud"
+    },
+    {
+      id: 6,
       title: "Postman API Fundamentals",
       issuer: "Postman",
       date: "Jun 2025",
       icon: "fas fa-paper-plane"
     },
     {
-      id: 3,
+      id: 7,
       title: "AWS Software Development Fundamentals",
       issuer: "Coursera",
       date: "Feb 2025",
       icon: "fab fa-aws"
     },
     {
-      id: 4,
+      id: 8,
       title: "GitHub Foundations",
       issuer: "GitHub",
       date: "Jan 2025 • Valid to Jan 2028",
       icon: "fab fa-github"
     },
     {
-      id: 5,
+      id: 9,
       title: "MERN Essential Training",
       issuer: "LinkedIn Learning",
       date: "Dec 2024",
       icon: "fas fa-layer-group"
+    },
+    {
+      id: 10,
+      title: "Docker for Java Developers",
+      issuer: "Udemy",
+      icon: "fab fa-docker"
     }
   ];
 
@@ -163,7 +200,9 @@ export const Education = () => {
                 <h4>{cert.title}</h4>
                 <div className="certification-meta">
                   <span className="certification-issuer">{cert.issuer}</span>
-                  <span className="certification-date">{cert.date}</span>
+                  {cert.date && (
+                    <span className="certification-date">{cert.date}</span>
+                  )}
                 </div>
               </div>
             </motion.div>

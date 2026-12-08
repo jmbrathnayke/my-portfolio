@@ -222,7 +222,7 @@ export const Skills = () => {
             <span className="stat-label">Soft Skills</span>
           </div>
           <div className="stat-item">
-            <span className="stat-number">5</span>
+            <span className="stat-number">10</span>
             <span className="stat-label">Certifications</span>
           </div>
         </div>
