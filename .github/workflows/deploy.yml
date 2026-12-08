@@ -25,20 +25,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          
-      - name: Clear all caches
-        run: |
-          rm -rf node_modules
-          rm -rf ~/.npm
-          rm -rf dist
+          cache: 'npm'
           
       - name: Install dependencies
         run: npm ci
         
-      - name: Build with cache busting
-        run: |
-          npm run build
-          echo "Build completed at $(date)" >> dist/build-info.txt
+      - name: Build
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
+        run: npm run build
         
       - name: Setup Pages
         uses: actions/configure-pages@v4
