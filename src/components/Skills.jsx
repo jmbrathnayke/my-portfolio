@@ -18,30 +18,51 @@ export const Skills = () => {
   const [activeFilter, setActiveFilter] = useState('All');
 
   const technicalSkills = [
-    { name: "React.js", icon: "fab fa-react", category: "Frontend" },
-    { name: "Next.js", icon: nextjsImage, isImage: true, category: "Frontend" },
+    // Languages
     { name: "JavaScript", icon: "fab fa-js", category: "Language" },
-    { name: "HTML", icon: "fab fa-html5", category: "Frontend" },
-    { name: "C", icon: "fas fa-code", category: "Language" },
+    { name: "TypeScript", icon: "fas fa-code", category: "Language" },
     { name: "Java", icon: "fab fa-java", category: "Language" },
-    { name: "SQL", icon: "fas fa-database", category: "Database" },
-    { name: "Neon", icon: "fas fa-database", category: "Database" },
-    { name: "Git/GitHub", icon: "fab fa-git-alt", category: "Tools" },
-    { name: "CSS/SCSS", icon: "fab fa-css3-alt", category: "Frontend" },
-    { name: "Spring Boot", icon: "fas fa-leaf", category: "Backend" },
+    { name: "Python", icon: "fab fa-python", category: "Language" },
+    { name: "SQL", icon: "fas fa-database", category: "Language" },
+    // Frontend
+    { name: "React", icon: "fab fa-react", category: "Frontend" },
+    { name: "Next.js", icon: nextjsImage, isImage: true, category: "Frontend" },
+    { name: "HTML", icon: "fab fa-html5", category: "Frontend" },
+    { name: "CSS", icon: "fab fa-css3-alt", category: "Frontend" },
+    // Backend
     { name: "Node.js", icon: "fab fa-node-js", category: "Backend" },
     { name: "Express.js", icon: "fas fa-server", category: "Backend" },
-    { name: "Supabase", icon: "fas fa-bolt", category: "Backend" },
-    { name: "Flutter(dart)", icon: "fas fa-mobile-alt", category: "Mobile" },
-    { name: "Firebase", icon: "fas fa-fire", category: "Backend" },
-    { name: "PostmanAPI", icon: "fas fa-paper-plane", category: "Tools" },
-    { name: "AWS", icon: "fab fa-aws", category: "Cloud" },
-    { name: "Azure", icon: "fab fa-microsoft", category: "Cloud" },
-    { name: "VS Code", icon: "fas fa-laptop-code", category: "Tools" },
-    { name: "Intellij", icon: "fas fa-terminal", category: "Tools" },
+    { name: "Spring Boot", icon: "fas fa-leaf", category: "Backend" },
+    { name: "TypeORM", icon: "fas fa-cubes", category: "Backend" },
+    { name: "RESTful APIs", icon: "fas fa-plug", category: "Backend" },
+    // Mobile
+    { name: "Flutter", icon: "fas fa-mobile-alt", category: "Mobile" },
+    // Databases & BaaS
+    { name: "PostgreSQL", icon: "fas fa-database", category: "Database" },
+    { name: "MySQL", icon: "fas fa-database", category: "Database" },
+    { name: "Neon", icon: "fas fa-bolt", category: "Database" },
+    { name: "Supabase", icon: "fas fa-bolt", category: "Database" },
+    { name: "Firebase", icon: "fas fa-fire", category: "Database" },
+    // Cloud & DevOps
+    { name: "AWS", icon: "fab fa-aws", category: "Cloud & DevOps" },
+    { name: "Microsoft Azure", icon: "fab fa-microsoft", category: "Cloud & DevOps" },
+    { name: "Docker", icon: "fab fa-docker", category: "Cloud & DevOps" },
+    { name: "GitHub Actions", icon: "fab fa-github", category: "Cloud & DevOps" },
+    { name: "Vercel", icon: "fas fa-cloud-upload-alt", category: "Cloud & DevOps" },
+    { name: "Render", icon: "fas fa-cloud", category: "Cloud & DevOps" },
+    // AI & Tools
+    { name: "TensorFlow.js", icon: "fas fa-brain", category: "AI & Tools" },
+    { name: "n8n", icon: "fas fa-project-diagram", category: "AI & Tools" },
+    { name: "Playwright", icon: "fas fa-vial", category: "AI & Tools" },
+    { name: "Postman", icon: "fas fa-paper-plane", category: "AI & Tools" },
+    { name: "Git / GitHub", icon: "fab fa-git-alt", category: "AI & Tools" },
+    { name: "IntelliJ IDEA", icon: "fas fa-terminal", category: "AI & Tools" },
+    { name: "Cursor", icon: "fas fa-laptop-code", category: "AI & Tools" },
+    { name: "GitHub Copilot", icon: "fas fa-robot", category: "AI & Tools" },
+    { name: "Claude Code", icon: "fas fa-microchip", category: "AI & Tools" },
   ];
 
-  const skillCategories = ['All', 'Language', 'Frontend', 'Backend', 'Mobile', 'Database', 'Tools', 'Cloud'];
+  const skillCategories = ['All', 'Language', 'Frontend', 'Backend', 'Mobile', 'Database', 'Cloud & DevOps', 'AI & Tools'];
 
   const filteredSkills = activeFilter === 'All' 
     ? technicalSkills 
@@ -108,7 +129,7 @@ export const Skills = () => {
 
           <motion.div className="technical-grid" layout>
             <AnimatePresence mode="popLayout">
-              {filteredSkills.map((skill, index) => (
+              {filteredSkills.map((skill) => (
                 <motion.div
                   key={skill.name}
                   className="tech-skill-card"
@@ -201,8 +222,8 @@ export const Skills = () => {
             <span className="stat-label">Soft Skills</span>
           </div>
           <div className="stat-item">
-            <span className="stat-number">3+</span>
-            <span className="stat-label">Years Learning</span>
+            <span className="stat-number">5</span>
+            <span className="stat-label">Certifications</span>
           </div>
         </div>
       </motion.div>

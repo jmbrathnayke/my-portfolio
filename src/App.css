@@ -2255,6 +2255,91 @@ body {
   }
 }
 
+/* Certifications Subsection */
+.certifications-section {
+  max-width: 1000px;
+  margin: 4rem auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.certifications-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.certifications-header h3 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-color);
+  letter-spacing: -0.02em;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.certification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.certification-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.certification-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-color);
+  color: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.certification-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.certification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--light-text);
+}
+
+.certification-issuer {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.certification-date {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
 /* Skills Section */
 .skills {
   padding: 6rem 5% 4rem;

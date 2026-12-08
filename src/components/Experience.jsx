@@ -10,29 +10,28 @@ export const Experience = () => {
   const experienceData = [
     {
       id: 1,
-      role: "Software Engineering Intern",
-      company: "Itexphere Solutions Pvt Ltd",
-      period: "Nov 2025 — Present",
+      role: "Intern Software Engineer",
+      company: "Itexphere Solutions Pvt Ltd, Colombo",
+      period: "Dec 2025 — Sep 2026",
       description:
-        "Working on scalable software development within a professional engineering team, contributing to real-world products and proposing smart, maintainable solutions. Project details are confidential under NDA.",
-      isCurrent: true,
+        "Engineered and delivered scalable full-stack web features across the full SDLC in a fast-paced Agile/Scrum team. Contributed to multi-tenant SaaS products—owning an end-to-end invoicing module and route-sales vendor platform features (Next.js, TypeScript, Node.js, Express.js, PostgreSQL, TypeORM, AWS)—while supporting production debugging, sprint planning, and peer code reviews.",
     },
     {
       id: 2,
       role: "Technical Writer",
       company: "Medium",
-      period: "2025 — Present",
+      period: "2024 — Present",
       description:
-        "Publishing articles that translate programming and software development concepts into clear, accessible content for developers.",
+        "Publishing articles on programming and software engineering concepts, explaining technical topics clearly for developer audiences.",
       isCurrent: true,
     },
     {
       id: 3,
       role: "Volunteer",
-      company: "CSSL Genz Chapter, NSBM Green University",
+      company: "CSSL GenZ Chapter, NSBM Green University",
       period: "2024 — 2025",
       description:
-        "Volunteered with the Computer Society of Sri Lanka's Genz Chapter, supporting student community initiatives and tech outreach events.",
+        "Supported chapter events and tech community initiatives with the Computer Society of Sri Lanka's GenZ Chapter at NSBM Green University.",
     },
   ];
 

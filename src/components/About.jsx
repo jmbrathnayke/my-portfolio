@@ -4,27 +4,29 @@ import myImage from "../assets/my-image.jpg";
 import fullStackImage from "../assets/full-stack-dev.png";
 import resumePDF from "../assets/Manujaya_Rathnayake_Resume.pdf";
 
+const slides = [
+  {
+    badge: "👋 Hello, I'm",
+    headline: "Manujaya Rathnayake",
+    subtitle: "Associate Software Engineer",
+    description:
+      "BSc (Hons) Management Information Systems graduate from NSBM Green University with nearly a year of full-stack internship experience at Itexphere Solutions Pvt Ltd. Passionate about shipping scalable web applications, backend APIs, and practical AI-powered solutions.",
+    image: myImage,
+    isProfile: true,
+  },
+  {
+    badge: "💻 Full-Stack & AI Engineering",
+    headline: "Full-Stack & AI Developer",
+    subtitle: "Building Scalable Web, Cloud & AI Solutions",
+    description:
+      "Experienced in shipping multi-tenant SaaS products with Next.js, TypeScript, Node.js, Spring Boot, and PostgreSQL, deploying on AWS & Azure, and expanding practical AI engineering skills across TensorFlow.js, RAG, MCP, and n8n.",
+    image: fullStackImage,
+    isProfile: false,
+  },
+];
+
 export const About = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  const slides = [
-    {
-      badge: "👋 Hello, I'm",
-      headline: "Manujaya Rathnayake",
-      subtitle: "Aspiring Software Engineer",
-      description: "As a Software Engineering Intern at Itexphere Solutions Pvt Ltd and a final year Management Information Systems student, I have hands-on experience in scalable software development and proposed smart solutions.",
-      image: myImage,
-      isProfile: true
-    },
-    {
-      badge: "💻 Full-Stack Development",
-      headline: "Full-Stack & Mobile Developer",
-      subtitle: "Building Scalable Digital Solutions",
-      description: "Specialized in creating robust backend services with Spring Boot and Node.js, responsive web frontends with React and Next.js, and location-aware cross-platform mobile apps with Flutter.",
-      image: fullStackImage,
-      isProfile: false
-    }
-  ];
 
   useEffect(() => {
     const timer = setInterval(() => {

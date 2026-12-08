@@ -34,12 +34,24 @@ export const Projects = () => {
   const projectsData = [
     {
       id: 7,
-      title: "Vendor Management Project",
-      description: confidentialNote,
-      tech: [],
+      title: "Super Vendor — Vendor Management SaaS",
+      description:
+        "Multi-tenant route-sales SaaS platform with role-based access, a transactional order flow, and stock tracking for both the warehouse and each salesperson's van. Built PDF invoice generation for portable receipt printers, group-based pricing, Firebase push notifications, and a Next.js analytics dashboard.",
+      tech: ["Node.js", "Express.js", "PostgreSQL", "Next.js", "TypeScript", "TypeORM", "AWS"],
       category: "worked",
-      badge: "Confidential",
-      confidential: true,
+      badge: "SaaS",
+      companyProject: true,
+      year: "2025–26",
+    },
+    {
+      id: 10,
+      title: "SaaS Inventory Management System",
+      description:
+        "Multi-tenant SaaS platform helping client businesses manage inventory and billing. Owned and built the invoicing module end-to-end across the frontend, REST APIs, and database integration, deployed to production.",
+      tech: ["Next.js", "Node.js", "Express.js", "PostgreSQL (Neon)", "TypeORM", "Vercel"],
+      category: "worked",
+      badge: "SaaS",
+      companyProject: true,
       year: "2025–26",
     },
     {
@@ -55,16 +67,6 @@ export const Projects = () => {
     {
       id: 9,
       title: "Modern LMS",
-      description: confidentialNote,
-      tech: [],
-      category: "worked",
-      badge: "Confidential",
-      confidential: true,
-      year: "2025–26",
-    },
-    {
-      id: 10,
-      title: "SaaS Inventory Management System",
       description: confidentialNote,
       tech: [],
       category: "worked",
@@ -95,8 +97,9 @@ export const Projects = () => {
     {
       id: 1,
       title: "Travel Plan Platform",
-      description: "AI-powered travel planning platform for Sri Lanka tourism with a provider marketplace. Built with a scalable microservices architecture and modern tech stack for optimal performance.",
-      tech: ["Next.js", "Spring Boot", "Java 21", "Supabase", "AWS ECS"],
+      description:
+        "AI-powered travel planning platform for Sri Lanka tourism with a provider marketplace. Implemented asynchronous message processing using Amazon SQS for booking confirmations and designed RESTful microservices endpoints.",
+      tech: ["Java 21", "Spring Boot", "Next.js", "PostgreSQL", "Supabase", "Amazon SQS", "Docker", "AWS ECS"],
       category: "personal",
       badge: "AI",
       year: "2025",
@@ -106,11 +109,12 @@ export const Projects = () => {
     },
     {
       id: 13,
-      title: "HecAI Platform",
-      description: "AI-driven Human-Elephant Conflict (HEC) damage assessment and compensation management platform, automating the Sri Lanka Department of Wildlife Conservation's (DWC) reporting and compensation framework with trilingual (Sinhala, Tamil, English) incident reporting and claim tracking.",
-      tech: ["Next.js 15", "Python Flask", "Supabase", "PostgreSQL", "Google OAuth"],
+      title: "HEC AI E-Governance Platform",
+      description:
+        "Final-year research project automating and decision-supporting Sri Lanka's Department of Wildlife Conservation (DWC) human-elephant conflict damage assessment and compensation workflow. Built as an offline-first, trilingual Next.js PWA with in-browser TensorFlow.js (MobileNetV2) damage-photo classification.",
+      tech: ["Next.js 15", "TypeScript", "Python", "Flask", "TensorFlow.js", "Neon", "Supabase", "AWS"],
       category: "personal",
-      badge: "AI",
+      badge: "AI Research",
       year: "2026",
       live: "https://hec-ai-platform.vercel.app",
       image: hecaiPlatformImage
@@ -246,6 +250,11 @@ export const Projects = () => {
                       <i className="fas fa-lock"></i>
                     </div>
                   )}
+                  {project.companyProject && !project.image && (
+                    <div className="project-confidential-visual">
+                      <i className="fas fa-layer-group"></i>
+                    </div>
+                  )}
                   <span className="project-badge-category">{project.badge}</span>
                   <span className="project-badge-year">{project.year}</span>
                   {project.ongoing && (
@@ -314,6 +323,12 @@ export const Projects = () => {
                     <span className="confidential-badge">
                       <i className="fas fa-lock"></i>
                       Confidential — NDA Protected
+                    </span>
+                  )}
+                  {project.companyProject && (
+                    <span className="confidential-badge">
+                      <i className="fas fa-building"></i>
+                      Company Production SaaS
                     </span>
                   )}
                 </div>
