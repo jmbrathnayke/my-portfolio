@@ -9,7 +9,7 @@ import { Skills } from "./components/Skills";
 import { Contact } from "./components/Contact";
 import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ThreeArchitecture } from "./components/ThreeArchitecture";
 import { Loader } from "./components/Loader";
 
@@ -21,6 +21,10 @@ function App() {
     emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
   }, []);
 
+  const handleLoaderRevealStart = () => {
+    setIsLoaded(true);
+  };
+
   const handleLoaderFinish = () => {
     setIsLoading(false);
     setIsLoaded(true);
@@ -28,9 +32,12 @@ function App() {
 
   return (
     <>
-      <AnimatePresence>
-        {isLoading && <Loader onFinish={handleLoaderFinish} />}
-      </AnimatePresence>
+      {isLoading && (
+        <Loader
+          onRevealStart={handleLoaderRevealStart}
+          onFinish={handleLoaderFinish}
+        />
+      )}
 
       <Navbar />
 
