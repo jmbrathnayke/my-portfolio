@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import pandoraImage from "../assets/1786508788843.jpg";
+import graduationImage from "../assets/NSBM SR-(10 of 21).jpg";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 24 },
@@ -41,7 +42,10 @@ const achievementsData = [
     footnote:
       "Final-year research built an offline-first, trilingual AI PWA with in-browser TensorFlow.js classification.",
     tags: ["#BScHons", "#MISGraduate", "#NSBM", "#FinalYearResearch"],
-    graduationVisual: true,
+    image: graduationImage,
+    imageAlt:
+      "Manujaya Rathnayake graduating with a BSc (Hons) in Management Information Systems at NSBM Green University",
+    imagePosition: "50% 26%",
   },
 ];
 
@@ -79,25 +83,17 @@ export const Achievements = () => {
             whileHover={{ y: -6, transition: { duration: 0.25 } }}
           >
             <div className="achievement-media">
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  className="achievement-image"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="achievement-graduation-visual">
-                  <div className="achievement-grad-emblem">
-                    <i className="fas fa-graduation-cap"></i>
-                  </div>
-                  <span className="achievement-grad-eyebrow">CLASS OF 2026</span>
-                  <span className="achievement-grad-degree">BSc (Hons) MIS</span>
-                  <span className="achievement-grad-pill">
-                    Second Class (Lower Division) • GPA 3.14 / 4.00
-                  </span>
-                </div>
-              )}
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                className="achievement-image"
+                style={
+                  item.imagePosition
+                    ? { objectPosition: item.imagePosition }
+                    : undefined
+                }
+                loading="lazy"
+              />
 
               <span className="achievement-badge-rank">
                 <i className={item.badgeIcon}></i>
