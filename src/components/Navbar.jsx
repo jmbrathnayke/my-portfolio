@@ -25,10 +25,12 @@ const navItems = [
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
-export const Navbar = () => {
+export const Navbar = ({ theme = "light", onToggleTheme }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+
+  const isDark = theme === "dark";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -144,20 +146,69 @@ export const Navbar = () => {
             ))}
           </motion.ul>
 
-          <button
-            type="button"
-            className={`mobile-menu-toggle ${menuOpen ? "open" : ""}`}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span className="hamburger-icon" aria-hidden="true">
-              <span className="hamburger-line" />
-              <span className="hamburger-line" />
-              <span className="hamburger-line" />
-            </span>
-          </button>
+          <div className="navbar-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={isDark ? "Switch to white background" : "Switch to black background"}
+              title={isDark ? "Switch to white background" : "Switch to black background"}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {isDark ? (
+                  <motion.svg
+                    key="sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ rotate: -60, opacity: 0, scale: 0.7 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: 60, opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.2 }}
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="4.5" />
+                    <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+                  </motion.svg>
+                ) : (
+                  <motion.svg
+                    key="moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ rotate: 60, opacity: 0, scale: 0.7 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: -60, opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.2 }}
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+                  </motion.svg>
+                )}
+              </AnimatePresence>
+            </button>
+
+            <button
+              type="button"
+              className={`mobile-menu-toggle ${menuOpen ? "open" : ""}`}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <span className="hamburger-icon" aria-hidden="true">
+                <span className="hamburger-line" />
+                <span className="hamburger-line" />
+                <span className="hamburger-line" />
+              </span>
+            </button>
+          </div>
         </div>
 
         <AnimatePresence>

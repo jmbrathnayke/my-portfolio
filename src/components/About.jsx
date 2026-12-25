@@ -160,7 +160,7 @@ export const About = () => {
                     width: currentSlide === idx ? '20px' : '8px',
                     height: '8px',
                     borderRadius: '50px',
-                    background: currentSlide === idx ? 'var(--accent-color)' : 'rgba(0,0,0,0.12)',
+                    background: currentSlide === idx ? 'var(--accent-color)' : 'var(--dot-inactive)',
                     border: 'none',
                     cursor: 'pointer',
                     transition: 'all 0.3s ease'

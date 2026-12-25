@@ -5,9 +5,6 @@
     sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,6 +14,7 @@
 html {
   scroll-behavior: smooth;
   width: 100%;
+  background-color: var(--background);
 }
 
 body {
@@ -24,6 +22,9 @@ body {
   min-width: 100%;
   min-height: 100vh;
   width: 100%;
+  background-color: var(--background);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom scrollbar */
@@ -32,20 +33,20 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--scrollbar-track, #f1f1f1);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: var(--scrollbar-thumb, #888);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--light-text, #555);
 }
 
 /* Selection color */
 ::selection {
-  background: var(--primary-color);
-  color: white;
+  background: var(--accent-color);
+  color: var(--accent-contrast);
 }
