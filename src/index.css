@@ -14,6 +14,7 @@
 html {
   scroll-behavior: smooth;
   width: 100%;
+  overflow-x: clip;
   background-color: var(--background);
 }
 
@@ -22,6 +23,7 @@ body {
   min-width: 100%;
   min-height: 100vh;
   width: 100%;
+  overflow-x: clip;
   background-color: var(--background);
   color: var(--text-color);
   transition: background-color 0.3s ease, color 0.3s ease;

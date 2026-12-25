@@ -288,8 +288,7 @@ export const Projects = () => {
                         padding: '0.5rem 1rem',
                         borderRadius: '25px',
                         border: '2px solid rgba(255, 255, 255, 0.3)',
-                        transition: 'all 0.3s ease',
-                        marginRight: '10px'
+                        transition: 'all 0.3s ease'
                       }}
                     >
                       <i className="fas fa-external-link-alt" style={{ marginRight: '8px' }}></i>

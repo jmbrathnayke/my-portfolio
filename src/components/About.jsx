@@ -96,8 +96,8 @@ export const About = () => {
         onMouseLeave={() => setIsPaused(false)}
       >
         {/* Left Side: Animated Text Slide */}
-        <div className="hero-content" style={{ minHeight: '420px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="hero-content hero-content-stage">
+          <div className="hero-slide-body">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide}
@@ -181,81 +181,79 @@ export const About = () => {
         </div>
 
         {/* Right Side: Animated Image Slide */}
-        <div className="hero-image-container">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.4 }}
-              style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
-            >
-              {slides[currentSlide].isRecommendation ? (
-                <div className="hero-recommendation-card">
-                  <div className="hero-rec-top">
-                    <span className="hero-rec-quote-icon">
-                      <i className="fas fa-quote-left"></i>
-                    </span>
-                    <a
-                      href={slides[currentSlide].recommendation.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hero-rec-linkedin-pill"
-                    >
-                      <i className="fab fa-linkedin"></i>
-                      <span>LinkedIn Recommendation</span>
-                    </a>
-                  </div>
-
-                  <blockquote className="hero-rec-quote">
-                    &ldquo;{slides[currentSlide].recommendation.quote}&rdquo;
-                  </blockquote>
-
-                  <div className="hero-rec-author">
-                    <div className="hero-rec-avatar">
-                      {slides[currentSlide].recommendation.initials}
-                    </div>
-                    <div className="hero-rec-author-info">
-                      <h4>{slides[currentSlide].recommendation.author}</h4>
-                      <p className="hero-rec-role">
-                        {slides[currentSlide].recommendation.role}
-                      </p>
-                      <span className="hero-rec-relation">
-                        {slides[currentSlide].recommendation.relation}
+        <div className={`hero-image-container ${!slides[currentSlide].isRecommendation ? "has-floating-card" : ""}`}>
+          <div className="hero-visual-stage">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+                style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
+              >
+                {slides[currentSlide].isRecommendation ? (
+                  <div className="hero-recommendation-card">
+                    <div className="hero-rec-top">
+                      <span className="hero-rec-quote-icon">
+                        <i className="fas fa-quote-left"></i>
                       </span>
+                      <a
+                        href={slides[currentSlide].recommendation.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hero-rec-linkedin-pill"
+                      >
+                        <i className="fab fa-linkedin"></i>
+                        <span>LinkedIn Recommendation</span>
+                      </a>
+                    </div>
+
+                    <blockquote className="hero-rec-quote">
+                      &ldquo;{slides[currentSlide].recommendation.quote}&rdquo;
+                    </blockquote>
+
+                    <div className="hero-rec-author">
+                      <div className="hero-rec-avatar">
+                        {slides[currentSlide].recommendation.initials}
+                      </div>
+                      <div className="hero-rec-author-info">
+                        <h4>{slides[currentSlide].recommendation.author}</h4>
+                        <p className="hero-rec-role">
+                          {slides[currentSlide].recommendation.role}
+                        </p>
+                        <span className="hero-rec-relation">
+                          {slides[currentSlide].recommendation.relation}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : slides[currentSlide].isProfile ? (
-                <div className="profile-image-wrapper">
-                  <div className="image-glow" />
-                  <img
-                    src={slides[currentSlide].image}
-                    alt={slides[currentSlide].headline}
-                    className="profile-image"
-                  />
-                  <div className="image-border" />
-                </div>
-              ) : (
-                <div className="slider-graphic-wrapper">
-                  <img
-                    src={slides[currentSlide].image}
-                    alt={slides[currentSlide].headline}
-                    className="slider-graphic"
-                  />
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
+                ) : slides[currentSlide].isProfile ? (
+                  <div className="profile-image-wrapper">
+                    <div className="image-glow" />
+                    <img
+                      src={slides[currentSlide].image}
+                      alt={slides[currentSlide].headline}
+                      className="profile-image"
+                    />
+                    <div className="image-border" />
+                  </div>
+                ) : (
+                  <div className="slider-graphic-wrapper">
+                    <img
+                      src={slides[currentSlide].image}
+                      alt={slides[currentSlide].headline}
+                      className="slider-graphic"
+                    />
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
 
-          {!slides[currentSlide].isRecommendation && (
-            <>
-              <br /><br /><br />
-              <br /><br /><br />
+            {!slides[currentSlide].isRecommendation && (
               <motion.div
                 className="floating-card"
-                animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
+                animate={{ y: [0, -8, 0], rotate: [0, 1.5, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               >
                 <div className="card-content">
@@ -265,8 +263,8 @@ export const About = () => {
                   </span>
                 </div>
               </motion.div>
-            </>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </motion.section>

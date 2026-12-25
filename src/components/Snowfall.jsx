@@ -4,13 +4,14 @@ const createFlake = (width, height, spawnAtTop = false) => {
   const depthRoll = Math.random();
   // 3 depth layers: 0 = far, 1 = mid, 2 = near
   const layer = depthRoll < 0.45 ? 0 : depthRoll < 0.82 ? 1 : 2;
+  const sizeScale = width < 640 ? 0.86 : 1;
 
   const radius =
-    layer === 0
+    (layer === 0
       ? 1.1 + Math.random() * 0.9
       : layer === 1
       ? 2.1 + Math.random() * 1.3
-      : 3.5 + Math.random() * 1.7;
+      : 3.5 + Math.random() * 1.7) * sizeScale;
 
   const speedY =
     layer === 0
@@ -112,9 +113,21 @@ export const Snowfall = ({ theme = "light" }) => {
     const computeFlakeCount = (w, h) =>
       Math.min(115, Math.max(44, Math.floor((w * h) / 15000)));
 
-    const resizeCanvas = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+    const resizeCanvas = (force = false) => {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+
+      // Ignore minor mobile URL-bar height shifts during scroll to prevent canvas flicker
+      if (
+        !force &&
+        nextWidth === width &&
+        Math.abs(nextHeight - height) < 120
+      ) {
+        return;
+      }
+
+      width = nextWidth;
+      height = Math.max(nextHeight, window.screen?.availHeight ? Math.min(nextHeight + 80, window.screen.availHeight) : nextHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.floor(width * dpr);
@@ -133,7 +146,7 @@ export const Snowfall = ({ theme = "light" }) => {
       }
     };
 
-    resizeCanvas();
+    resizeCanvas(true);
 
     const renderFrame = (now) => {
       const dt = Math.min((now - lastTime) / 16.667, 2.5);
@@ -242,14 +255,16 @@ export const Snowfall = ({ theme = "light" }) => {
       }
     };
 
+    const handleResize = () => resizeCanvas(false);
+
     startLoop();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     document.addEventListener("visibilitychange", handleVisibilityChange);
     reducedMotionQuery?.addEventListener("change", handleMotionPreferenceChange);
 
     return () => {
       stopLoop();
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       reducedMotionQuery?.removeEventListener(
         "change",
