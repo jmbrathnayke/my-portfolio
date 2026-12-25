@@ -118,12 +118,12 @@ export const Navbar = ({ theme = "light", onToggleTheme }) => {
           <motion.a
             href="#home"
             className="logo"
+            aria-label="Manujaya Rathnayake — Home"
             onClick={() => handleNavClick("home")}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
             <span className="logo-mark">MR</span>
-            <span className="logo-text">Rathnayake</span>
           </motion.a>
 
           <motion.ul

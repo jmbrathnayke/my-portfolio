@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import myImage from "../assets/my-image.jpg";
+import myImage from "../assets/profile-image.jpg";
 import fullStackImage from "../assets/full-stack-dev.png";
 import resumePDF from "../assets/Manujaya_Rathnayake_Resume.pdf";
 

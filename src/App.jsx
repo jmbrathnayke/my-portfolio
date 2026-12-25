@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { Loader } from "./components/Loader";
+import { Snowfall } from "./components/Snowfall";
 
 const getInitialTheme = () => {
   if (typeof window === "undefined") return "light";
@@ -96,6 +97,8 @@ function App() {
           onFinish={handleLoaderFinish}
         />
       )}
+
+      <Snowfall theme={theme} />
 
       <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
